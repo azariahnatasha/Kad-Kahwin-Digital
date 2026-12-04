@@ -1,3 +1,19 @@
+// Ceremony time is fixed to Malaysia time (UTC+8), regardless of the guest's timezone.
+const ceremonyTime = new Date("2026-09-19T10:00:00+08:00").getTime();
+const countdownValues = {
+  days: document.querySelector('[data-countdown="days"]'),
+  hours: document.querySelector('[data-countdown="hours"]'),
+  minutes: document.querySelector('[data-countdown="minutes"]'),
+};
+const countdownMessage = document.querySelector(".countdown-message");
+const rsvpOpen = document.querySelector(".rsvp-open");
+const rsvpOverlay = document.querySelector(".rsvp-overlay");
+const rsvpClose = document.querySelector(".rsvp-close");
+const rsvpForm = document.querySelector(".rsvp-form");
+const guestCountField = document.querySelector(".guest-count-field");
+const rsvpSubmit = document.querySelector(".rsvp-submit");
+const rsvpNote = document.querySelector(".rsvp-note");
+const rsvpEndpoint = "https://script.google.com/macros/s/AKfycbztKD3mbs9RtA3WiJxbAJRROnFcLJxfvnflkWKvkhqOkhqQ0VW3v3YqY_B5rYA818006g/exec";
 const invitation = document.querySelector(".invitation");
 const openingPage = document.querySelector(".opening-page");
 const invitationOpen = document.querySelector(".invitation-open");
@@ -8,14 +24,7 @@ const scrollControls = document.querySelector(".scroll-controls");
 const scrollUp = document.querySelector(".scroll-control--up");
 const scrollDown = document.querySelector(".scroll-control--down");
 
-const currentPageIndex = () => {
-  const scrollTop = Math.max(0, invitation.scrollTop);
-  if (scrollTop > 0 && scrollTop + invitation.clientHeight >= invitation.scrollHeight - 1) {
-    return invitationPages.length - 1;
-  }
-  const nextPageIndex = invitationPages.findIndex((page) => page.offsetTop > scrollTop + 1);
-  return nextPageIndex === -1 ? invitationPages.length - 1 : nextPageIndex - 1;
-};
+const currentPageIndex = () => Math.round(invitation.scrollTop / invitation.clientHeight);
 
 const updateScrollControls = () => {
   const pageIndex = currentPageIndex();
@@ -26,7 +35,7 @@ const updateScrollControls = () => {
 const scrollToPage = (pageIndex) => {
   const safeIndex = Math.max(0, Math.min(invitationPages.length - 1, pageIndex));
   invitation.scrollTo({
-    top: invitationPages[safeIndex].offsetTop,
+    top: safeIndex * invitation.clientHeight,
     behavior: "smooth",
   });
 };
@@ -105,151 +114,102 @@ document.querySelectorAll(".page-two, .page-three").forEach((page) => {
   pageRevealObserver.observe(page);
 });
 
-const gallery = document.querySelector(".photo-gallery");
-const galleryTrack = gallery.querySelector(".photo-gallery-track");
-const galleryDots = [...gallery.querySelectorAll(".photo-gallery-dots button")];
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-let galleryRevealed = false;
-let galleryVisible = false;
-let galleryHovered = false;
-let galleryDragging = false;
-let autoplayTimer;
-let autoSwipeFrame = null;
-let loopPhoto;
+const updateCountdown = () => {
+  const remaining = Math.max(0, ceremonyTime - Date.now());
+  const totalSeconds = Math.floor(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
 
-const currentPhotoIndex = () => {
-  const index = Math.max(0, Math.round(galleryTrack.scrollLeft / galleryTrack.clientWidth));
-  return loopPhoto && index === galleryDots.length ? 0 : Math.min(galleryDots.length - 1, index);
-};
+  countdownValues.days.textContent = String(days).padStart(2, "0");
+  countdownValues.hours.textContent = String(hours).padStart(2, "0");
+  countdownValues.minutes.textContent = String(minutes).padStart(2, "0");
 
-const stopAutoSwipe = () => {
-  if (autoSwipeFrame === null) return;
-  window.cancelAnimationFrame(autoSwipeFrame);
-  autoSwipeFrame = null;
-  loopPhoto?.remove();
-  loopPhoto = undefined;
-  galleryTrack.classList.remove("is-auto-swiping");
-};
-
-const showPhoto = (index) => {
-  stopAutoSwipe();
-  galleryTrack.scrollTo({
-    left: index * galleryTrack.clientWidth,
-    behavior: reducedMotion.matches ? "instant" : "smooth",
-  });
-};
-
-const scheduleAutoplay = () => {
-  window.clearTimeout(autoplayTimer);
-  if (reducedMotion.matches || !galleryRevealed || !galleryVisible || galleryHovered || galleryDragging ||
-      document.hidden || autoSwipeFrame !== null ||
-      gallery.querySelector(".photo-gallery-dots :focus-visible")) return;
-
-  autoplayTimer = window.setTimeout(advancePhoto, 1000);
-};
-
-function advancePhoto() {
-  const next = currentPhotoIndex() + 1;
-  galleryTrack.classList.add("is-auto-swiping");
-
-  if (next === galleryDots.length) {
-    // Swipe onto a copy of the first slide, then swap back to the original.
-    loopPhoto = galleryTrack.firstElementChild.cloneNode();
-    loopPhoto.setAttribute("aria-hidden", "true");
-    loopPhoto.alt = "";
-    galleryTrack.append(loopPhoto);
+  if (remaining === 0) {
+    countdownMessage.textContent = "Hari yang dinantikan telah tiba";
   }
-
-  const start = galleryTrack.scrollLeft;
-  const target = next * galleryTrack.clientWidth;
-  let startTime;
-  const animate = (time) => {
-    startTime ??= time;
-    const progress = Math.min(1, (time - startTime) / 600);
-    const eased = (1 - Math.cos(progress * Math.PI)) / 2;
-    galleryTrack.scrollLeft = start + (target - start) * eased;
-
-    if (progress < 1) {
-      autoSwipeFrame = window.requestAnimationFrame(animate);
-      return;
-    }
-
-    if (loopPhoto) galleryTrack.scrollLeft = 0;
-    stopAutoSwipe();
-    scheduleAutoplay();
-  };
-  autoSwipeFrame = window.requestAnimationFrame(animate);
-}
-
-const galleryObserver = new IntersectionObserver(([entry]) => {
-  galleryVisible = entry.intersectionRatio >= 0.5;
-  scheduleAutoplay();
-}, { root: invitation, threshold: 0.5 });
-galleryObserver.observe(galleryTrack);
-
-gallery.addEventListener("animationend", (event) => {
-  if (event.target !== gallery || event.animationName !== "pageThreeGalleryReveal") return;
-  galleryRevealed = true;
-  scheduleAutoplay();
-});
-
-gallery.addEventListener("pointerenter", (event) => {
-  if (event.pointerType !== "mouse") return;
-  galleryHovered = true;
-  scheduleAutoplay();
-});
-gallery.addEventListener("pointerleave", () => {
-  galleryHovered = false;
-  scheduleAutoplay();
-});
-gallery.addEventListener("focusin", scheduleAutoplay);
-gallery.addEventListener("focusout", () => window.requestAnimationFrame(scheduleAutoplay));
-document.addEventListener("visibilitychange", scheduleAutoplay);
-
-galleryTrack.addEventListener("pointerdown", () => {
-  galleryDragging = true;
-  stopAutoSwipe();
-  scheduleAutoplay();
-});
-
-const finishGalleryDrag = () => {
-  if (!galleryDragging) return;
-  galleryDragging = false;
-  scheduleAutoplay();
 };
-window.addEventListener("pointerup", finishGalleryDrag);
-window.addEventListener("pointercancel", finishGalleryDrag);
 
-galleryTrack.addEventListener("wheel", () => {
-  stopAutoSwipe();
-  scheduleAutoplay();
-}, { passive: true });
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
-galleryDots.forEach((dot, index) => {
-  dot.addEventListener("click", () => {
-    showPhoto(index);
-    scheduleAutoplay();
-  });
+const openRsvp = () => {
+  rsvpOverlay.hidden = false;
+  scrollControls.hidden = true;
+  musicToggle.hidden = true;
+  rsvpOpen.setAttribute("aria-expanded", "true");
+  rsvpForm.querySelector("input").focus();
+};
+
+const closeRsvp = () => {
+  rsvpOverlay.hidden = true;
+  scrollControls.hidden = false;
+  musicToggle.hidden = false;
+  updateScrollControls();
+  rsvpOpen.setAttribute("aria-expanded", "false");
+  if (rsvpNote.classList.contains("is-success")) {
+    rsvpSubmit.disabled = false;
+    rsvpSubmit.textContent = "Hantar RSVP";
+    rsvpNote.classList.remove("is-success");
+    rsvpNote.textContent = "Jawapan akan direkodkan dalam senarai tetamu";
+  }
+  rsvpOpen.focus();
+};
+
+rsvpOpen.addEventListener("click", (event) => {
+  event.stopPropagation();
+  openRsvp();
 });
 
-galleryTrack.addEventListener("scroll", () => {
-  const index = currentPhotoIndex();
-  galleryDots.forEach((dot, dotIndex) => {
-    if (dotIndex === index) dot.setAttribute("aria-current", "true");
-    else dot.removeAttribute("aria-current");
-  });
-  scheduleAutoplay();
-}, { passive: true });
+rsvpClose.addEventListener("click", (event) => {
+  event.stopPropagation();
+  closeRsvp();
+});
 
-gallery.addEventListener("keydown", (event) => {
-  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-  const focusedIndex = galleryDots.indexOf(event.target);
-  if (focusedIndex === -1) return;
+rsvpOverlay.addEventListener("click", (event) => {
+  event.stopPropagation();
+  if (event.target === rsvpOverlay) closeRsvp();
+});
+
+rsvpForm.addEventListener("change", () => {
+  const attendance = rsvpForm.elements.attendance.value;
+  guestCountField.hidden = attendance === "Tidak Hadir";
+});
+
+rsvpForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const next = focusedIndex + (event.key === "ArrowRight" ? 1 : -1);
-  if (next < 0 || next >= galleryDots.length) return;
-  galleryDots[next].focus({ preventScroll: true });
-  showPhoto(next);
+  const data = new FormData(rsvpForm);
+  const attendance = data.get("attendance");
+  const response = new URLSearchParams({
+    guestName: data.get("guestName"),
+    attendance,
+    guestCount: attendance === "Hadir" ? data.get("guestCount") : "0",
+  });
+
+  rsvpSubmit.disabled = true;
+  rsvpSubmit.textContent = "Menghantar...";
+  rsvpNote.classList.remove("is-success", "is-error");
+  rsvpNote.textContent = "Sila tunggu sebentar";
+
+  try {
+    await fetch(rsvpEndpoint, {
+      method: "POST",
+      mode: "no-cors",
+      body: response,
+    });
+
+    rsvpForm.reset();
+    guestCountField.hidden = false;
+    rsvpNote.classList.add("is-success");
+    rsvpNote.textContent = "Terima kasih. Kehadiran anda telah direkodkan.";
+    rsvpSubmit.textContent = "RSVP Dihantar";
+    window.setTimeout(closeRsvp, 1600);
+  } catch (error) {
+    rsvpNote.classList.add("is-error");
+    rsvpNote.textContent = "RSVP tidak dapat dihantar. Sila cuba lagi.";
+    rsvpSubmit.disabled = false;
+    rsvpSubmit.textContent = "Hantar RSVP";
+  }
 });
 
 // Decorative petals shared by all invitation pages.
@@ -271,5 +231,15 @@ document.querySelectorAll(".petal-layer").forEach((layer) => {
     petal.style.setProperty("--middle-x", `${startX + sway * direction}vw`);
     petal.style.setProperty("--end-x", `${startX - sway * direction * 0.45}vw`);
     layer.append(petal);
+  }
+});
+
+// Close the RSVP panel with Escape.
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+
+  if (!rsvpOverlay.hidden) {
+    event.preventDefault();
+    closeRsvp();
   }
 });

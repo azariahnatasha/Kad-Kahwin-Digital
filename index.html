@@ -3,12 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jemputan Majlis Walimatulurus</title>
-    <meta property="og:title" content="Jemputan Majlis Walimatulurus" />
+    <title>Jemputan Majlis Ijab Dan Qabul</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&amp;family=Pinyon+Script&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400&family=Cormorant+Garamond:wght@400;500&family=La+Belle+Aurore&family=Pinyon+Script&family=PT+Serif:wght@400&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -24,7 +23,7 @@
       >
         <div class="petal-layer" aria-hidden="true"></div>
         <header class="invitation-heading">
-          <p class="event-title">WALIMATULURUS</p>
+          <p class="event-title">IJAB DAN QABUL</p>
         </header>
         <h1 class="couple-names">
           <span>Naqiu</span>
@@ -32,7 +31,10 @@
           <span>Nadia</span>
         </h1>
         <div class="event-datetime">
-          <p>SABTU, 9 JANUARI 2027</p>
+          <p>19.09.2026 | 08 RABIULAKHIR 1448H</p>
+          <p class="venue-name">
+            MASJID RAJA HAJI FI SABILILLAH,<br />CYBERJAYA
+          </p>
         </div>
       </section>
 
@@ -52,31 +54,33 @@
               ﷽
             </p>
             <p class="greeting-copy">
-              Assalammualaikum W.B.T &amp; Salam Sejahtera<br />
-              <span class="greeting-honour"
-                >Dengan penuh rasa kesyukuran ke hadrat Allah SWT, <br />
-                serta dengan segala hormatnya, kami
-              </span>
+              Assalammualaikum W.B.T &amp; Selamat Sejahtera<br />
+              <span class="greeting-honour">Dengan penuh hormat kami</span>
             </p>
             <p class="family-names family-names--first">
-              <span>ZAKARIAH BIN RAMLI</span>
-              <i>&amp;</i>
-              <span>ROKIAH BINTI WAHAB</span>
+              <span
+                >YM Raja Abdul Malik Bin Raja Musa &amp; Mahani Binti
+                Johar</span
+              >
+            </p>
+            <p class="family-names family-together">bersama</p>
+            <p class="family-names family-names--last">
+              <span>Zakariah Bin Ramli &amp; Rokiah Binti Wahab</span>
             </p>
           </header>
           <div class="couple-invitation-block">
             <p class="invitation-copy">
-              Dengan sukacita mengalu-alukan kehadiran,<br />
+              Dengan penuh kesyukuran mengalu-alukan kehadiran,<br />
               Tuan | Puan | Encik | Cik seisi keluarga<br />
-              ke walimatulurus puteri kami dengan cinta hatinya,
+              ke Majlis Pernikahan anakanda kami,
             </p>
             <div class="couple-name-block">
-              <h2 class="bride-name bride-name--bride">
-                Nurazreen Nadia Binti Zakariah
-              </h2>
-              <p class="choice-line">&</p>
               <h2 class="bride-name">
                 YM Raja Ahmad Naqiuddin Bin<br />YM Raja Abdul Malik
+              </h2>
+              <p class="choice-line">dengan pilihan hatinya</p>
+              <h2 class="bride-name bride-name--bride">
+                Nurazreen Nadia Binti Zakariah
               </h2>
             </div>
           </div>
@@ -85,57 +89,196 @@
 
       <section
         class="invitation-page page-three"
-        aria-label="Butiran majlis"
+        aria-label="Butiran majlis dan RSVP"
       >
         <div class="petal-layer" aria-hidden="true"></div>
         <div class="page-three-content">
-          <section class="event-date" aria-labelledby="event-date-title">
-            <h3 id="event-date-title">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <path fill-rule="evenodd" d="M16 5h5v5h6V5h5v5h4a5 5 0 0 1 5 5v24H7V15a5 5 0 0 1 5-5h4V5Zm-4 15v14h24V20H12Z" />
-              </svg>
-              Tarikh
-            </h3>
-            <p><time datetime="2027-01-09">Sabtu, 9 Januari 2027</time></p>
-          </section>
+          <div
+            class="countdown"
+            role="timer"
+            aria-live="polite"
+            aria-label="Kiraan detik menuju majlis"
+          >
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown="days">00</span>
+              <span class="countdown-label">Hari</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown="hours">00</span>
+              <span class="countdown-label">Jam</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown="minutes">00</span>
+              <span class="countdown-label">Minit</span>
+            </div>
+          </div>
+          <div class="theme-colors" aria-label="Tema warna majlis">
+            <div class="theme-swatches">
+              <div class="theme-group">
+                <p>Tetamu Pihak Lelaki</p>
+                <small>(Nude / Coklat Muda)</small>
+                <span class="theme-palette" aria-label="E7D7CA, D8C3A5, C6A98B">
+                  <svg
+                    class="paint-swatch paint-swatch--nude"
+                    viewBox="0 0 320 72"
+                    role="img"
+                    aria-label="Sapuan cat warna nude dan coklat muda"
+                  >
+                    <path
+                      d="M12 32 29 25l-15-1 32-8 42-3 83 2 55-1 48 5-22 3 48 3-30 4 38 4-21 4 27 3-45 6-53 3-82-1-49 3-43-4 18-3-34-3 28-3-43-2 20-4-24-1Z"
+                    />
+                    <path
+                      class="paint-swatch__tips"
+                      d="m5 22 38-8-18 8Zm18 31 46-3-32 8Zm230-39 53 7-37 1Zm22 34 38-8-24 10ZM1 38l45-4-29 8Z"
+                    />
+                  </svg>
+                </span>
+              </div>
+              <span class="theme-divider" aria-hidden="true"></span>
+              <div class="theme-group">
+                <p>Tetamu Pihak Perempuan</p>
+                <small>(Sage Green / Hijau Muda)</small>
+                <span class="theme-palette" aria-label="9CAF88, B8C9A8, D5E0CC">
+                  <svg
+                    class="paint-swatch paint-swatch--sage"
+                    viewBox="0 0 320 72"
+                    role="img"
+                    aria-label="Sapuan cat warna sage green dan hijau muda"
+                  >
+                    <path
+                      d="M12 32 29 25l-15-1 32-8 42-3 83 2 55-1 48 5-22 3 48 3-30 4 38 4-21 4 27 3-45 6-53 3-82-1-49 3-43-4 18-3-34-3 28-3-43-2 20-4-24-1Z"
+                    />
+                    <path
+                      class="paint-swatch__tips"
+                      d="m5 22 38-8-18 8Zm18 31 46-3-32 8Zm230-39 53 7-37 1Zm22 34 38-8-24 10ZM1 38l45-4-29 8Z"
+                    />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
           <section class="event-schedule" aria-labelledby="schedule-title">
             <h3 id="schedule-title">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="4" />
-                <path d="M24 14v11l7 5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              <svg
+                class="event-schedule-icon"
+                viewBox="0 0 48 48"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16 5h5v5h6V5h5v5h4a5 5 0 0 1 5 5v24H7V15a5 5 0 0 1 5-5h4V5Zm-4 15v14h24V20H12Z"
+                  clip-rule="evenodd"
+                />
               </svg>
-              Atur Cara
+              <span>Aturcara Majlis</span>
             </h3>
-            <p>Jamuan: 11.00 pagi – 4.00 petang</p>
-            <p>Ketibaan Pengantin: 1.00 petang</p>
+            <p><span>10:00 Pagi</span><i>:</i><span>Nikah</span></p>
+            <p>
+              <span>11:00 - 12:30 Tengahari</span><i>:</i
+              ><span>Jamuan Makan</span>
+            </p>
           </section>
           <section class="details-location" aria-labelledby="location-title">
             <h3 class="location-title" id="location-title">
-              <svg viewBox="0 0 512 512" aria-hidden="true">
-                <path d="M256 24C151.1 24 66 109.1 66 214c0 133.5 165.4 264.3 172.4 269.8a28 28 0 0 0 35.2 0C280.6 478.3 446 347.5 446 214 446 109.1 360.9 24 256 24Zm0 278a88 88 0 1 1 0-176 88 88 0 0 1 0 176Z" />
+              <svg
+                class="location-title-icon"
+                viewBox="0 0 512 512"
+                aria-hidden="true"
+              >
+                <path
+                  d="M256 24C151.1 24 66 109.1 66 214c0 133.5 165.4 264.3 172.4 269.8a28 28 0 0 0 35.2 0C280.6 478.3 446 347.5 446 214 446 109.1 360.9 24 256 24Zm0 278a88 88 0 1 1 0-176 88 88 0 0 1 0 176Z"
+                />
               </svg>
-              Lokasi
+              <span>Lokasi</span>
             </h3>
-            <p>D'Enai Hall Seri Manjung, Perak</p>
-          </section>
-          <p class="event-closing">
-            Semoga dengan kehadiran anda dapat memeriahkan lagi majlis kami.
-          </p>
-          <section class="photo-gallery" aria-label="Galeri foto">
-            <div class="photo-gallery-track">
-              <img src="assets/1.jpeg" alt="Foto perkahwinan 1" fetchpriority="low" draggable="false" />
-              <img src="assets/3.jpeg" alt="Foto perkahwinan 2" loading="lazy" draggable="false" />
-              <img src="assets/4.jpeg" alt="Foto perkahwinan 3" loading="lazy" draggable="false" />
-              <img src="assets/6.jpeg" alt="Foto perkahwinan 4" loading="lazy" draggable="false" />
+            <div class="location-actions">
+              <a
+                class="location-option"
+                href="https://waze.com/ul?q=Masjid%20Raja%20Haji%20Fisabilillah%2C%20Cyberjaya&amp;navigate=yes"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Masjid Raja Haji Fisabilillah, Cyberjaya in Waze"
+              >
+                <img src="assets/waze-icon.svg" alt="Waze" />
+              </a>
+              <span class="location-divider" aria-hidden="true"></span>
+              <a
+                class="location-option"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Masjid+Raja+Haji+Fisabilillah%2C+Cyberjaya"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Get directions to Masjid Raja Haji Fisabilillah, Cyberjaya"
+              >
+                <img src="assets/google-maps-icon.svg" alt="Google Maps" />
+              </a>
             </div>
-            <div class="photo-gallery-dots" role="group" aria-label="Pilih foto">
-              <button type="button" aria-label="Foto 1" aria-current="true"></button>
-              <button type="button" aria-label="Foto 2"></button>
-              <button type="button" aria-label="Foto 3"></button>
-              <button type="button" aria-label="Foto 4"></button>
-            </div>
           </section>
+          <button
+            class="rsvp-open"
+            type="button"
+            aria-controls="rsvp-panel"
+            aria-expanded="false"
+          >
+            RSVP
+          </button>
         </div>
+        <div class="rsvp-overlay" id="rsvp-panel" hidden>
+          <form class="rsvp-form">
+            <button
+              class="rsvp-close"
+              type="button"
+              aria-label="Tutup borang RSVP"
+            >
+              &times;
+            </button>
+            <h3>RSVP</h3>
+            <p class="rsvp-intro">Mohon sahkan kehadiran anda</p>
+            <label class="rsvp-field">
+              <span>Nama</span>
+              <input
+                name="guestName"
+                type="text"
+                autocomplete="name"
+                placeholder="Nama"
+                required
+              />
+            </label>
+            <fieldset class="attendance-choice">
+              <legend>Kehadiran</legend>
+              <label
+                ><input
+                  type="radio"
+                  name="attendance"
+                  value="Hadir"
+                  required
+                /><span>Hadir</span></label
+              >
+              <label
+                ><input
+                  type="radio"
+                  name="attendance"
+                  value="Tidak Hadir"
+                  required
+                /><span>Tidak Hadir</span></label
+              >
+            </fieldset>
+            <label class="rsvp-field guest-count-field">
+              <span>Bilangan Tetamu</span>
+              <select name="guestCount">
+                <option value="1">1 orang</option>
+                <option value="2">2 orang</option>
+                <option value="3">3 orang</option>
+                <option value="4">4 orang</option>
+                <option value="5">5 orang</option>
+              </select>
+            </label>
+            <button class="rsvp-submit" type="submit">Hantar RSVP</button>
+            <p class="rsvp-note" aria-live="polite">
+              Jawapan akan direkodkan dalam senarai tetamu
+            </p>
+          </form>
+        </div>
+        <p class="countdown-message" aria-live="polite"></p>
       </section>
     </main>
     <audio
