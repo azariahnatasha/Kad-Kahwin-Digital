@@ -756,23 +756,20 @@ button {
 
 @media (prefers-reduced-motion: no-preference) {
   .page-three .photo-gallery {
-    visibility: hidden;
     opacity: 0;
   }
 
   .page-three.is-visible .photo-gallery {
-    animation: pageThreeGalleryReveal 0.45s ease-out forwards;
+    animation: pageThreeGalleryReveal 0.95s ease-in-out both;
     animation-delay: calc(var(--closing-reveal-delay) + var(--page-three-reveal-duration));
   }
 }
 
 @keyframes pageThreeGalleryReveal {
   from {
-    visibility: visible;
     opacity: 0;
   }
   to {
-    visibility: visible;
     opacity: 1;
   }
 }
@@ -954,6 +951,12 @@ button {
   margin: 0 auto;
   padding-top: clamp(3.5rem, 9svh, 4.75rem);
   text-align: center;
+}
+
+@media (max-width: 599px) {
+  .page-two-content {
+    padding-top: clamp(4.5rem, 14svh, 7rem);
+  }
 }
 
 .page-two .page-two-content .invitation-heading,
